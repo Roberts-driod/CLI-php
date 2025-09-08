@@ -1,0 +1,71 @@
+[1mdiff --git a/Tasks.php b/Tasks.php[m
+[1mindex dcdb979..2570628 100644[m
+[1m--- a/Tasks.php[m
+[1m+++ b/Tasks.php[m
+[36m@@ -1,8 +1,65 @@[m
+ <?php[m
+ [m
+[32m+[m[32m$tasks = [[m
+[32m+[m[32m    "Pabeigt PHP kursu",[m
+[32m+[m[32m    "Iegādāties produktus veikalā",[m
+[32m+[m[32m    "Uzrakstīt atskaiti"[m
+[32m+[m[32m];[m
+ [m
+[32m+[m[32m$command = [[m[41m [m
+[32m+[m[32m    "Izvadīt uzdevumu saraksts",[m
+[32m+[m[32m    "pievienot jaunu uzdevumu",[m
+ [m
+[32m+[m[32m];[m
+ [m
+[32m+[m[32m             function Mytasks($tasks) {[m
+[32m+[m[32m                foreach ($tasks as $value => $key) {[m
+[32m+[m[32m                echo ($value + 1) . " $key\n";[m[41m [m
+[32m+[m[32m            }[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        function Updatetasks($u , $t){[m
+[32m+[m[32m            array_push($t ,$u);[m
+[32m+[m[32m            return $t;[m
+[32m+[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m
+[32m+[m[32mwhile (true) {[m
+[32m+[m
+[32m+[m
+[32m+[m[32m        foreach($command as $index => $c) {[m
+[32m+[m[32m            echo ($index+1 . " ".  $c . "\n");[m
+[32m+[m[32m        }[m
+[32m+[m[32m        // echo ("Commands: " .  "1 " .$command[0] . "\n");[m
+[32m+[m[32m        $line = readline("Command: ");[m
+[32m+[m[32m        readline_add_history($line);[m
+[32m+[m[32m        if ($line == "n") {[m
+[32m+[m[32m            echo ("cikls ir pārtraukts");[m
+[32m+[m[32m            break;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m
+[32m+[m[32m    switch ($line) {[m
+[32m+[m[32m        case "1":[m
+[32m+[m[32m            echo "Izvēlēta commanda: " . $command[0] . "\n";[m
+[32m+[m[32m            Mytasks($tasks);[m
+[32m+[m
+[32m+[m[32m            break;[m
+[32m+[m[32m        case "2":[m
+[32m+[m[32m            echo "Izvēlēta commanda: " . $command[1] . "\n";[m
+[32m+[m[32m            $update = readline("Uzdevums: ");[m
+[32m+[m[32m            $tasks = Updatetasks($update , $tasks);[m
+[32m+[m[32m            break;[m
+[32m+[m[32m        case "3":[m
+[32m+[m[32m            echo "Izvēlēts uzdevums: " . $tasks[2] . "\n";[m
+[32m+[m[32m            break;[m
+[32m+[m[32m        default:[m
+[32m+[m[32m            echo "Nepareiza komanda!\n";[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m
+[32m+[m[32m}[m
+ [m
+ [m
+ ?>[m
+\ No newline at end of file[m
